@@ -1,0 +1,13 @@
+{
+  "name": "agy-stream-proxy",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=26 <27" },
+  "scripts": {
+    "start": "node proxy.mjs",
+    "test": "node --test proxy.test.mjs",
+    "check:agy": "node check-agy.mjs",
+    "check:filtered": "node check-agy.mjs --filtered"
+  }
+}
