@@ -15,8 +15,6 @@ Credentials are forwarded in memory per request. The proxy stores no API keys an
 
 ## 1. Build and run the proxy
 
-### Option A: Docker Compose (recommended)
-
 ```bash
 git clone https://github.com/iodigital-com/agy-stream-proxy.git
 cd agy-stream-proxy
@@ -37,18 +35,23 @@ Stop it later:
 docker compose stop
 ```
 
-### Option B: Node.js directly (Node 26 LTS)
+<details>
+<summary>Alternative: run directly with Node.js (Node 26 LTS)</summary>
+
+macOS / Linux:
 
 ```bash
 PORT=43191 node proxy.mjs
 ```
 
-On Windows PowerShell:
+Windows (PowerShell):
 
 ```powershell
 $env:PORT = "43191"
 node proxy.mjs
 ```
+
+</details>
 
 ## 2. Configure Antigravity CLI (`agy`)
 
@@ -91,25 +94,3 @@ agy
 The header should show **Gemini API key** instead of a Google account email.
 
 To switch back to normal Google account sign-in later, remove `"modelProvider"` from `~/.gemini/antigravity-cli/settings.json` and unset `GOOGLE_GEMINI_BASE_URL`.
-
-## 3. Verify and test
-
-Run the proxy unit tests (Node 26 LTS, no API key required):
-
-```bash
-npm test
-```
-
-Check whether your installed `agy` still reproduces the SSE keepalive issue directly vs. through the proxy (uses a local mock server, no API key required):
-
-```bash
-npm run check:agy
-npm run check:filtered
-```
-
-To check the `[DONE]` marker specifically:
-
-```bash
-node check-agy.mjs --done
-node check-agy.mjs --done --filtered
-```
